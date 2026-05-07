@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sharma's Accessories | Digital Haat</title>
+    <meta name="description" content="Trendy accessories at street prices from Sharma's Accessories on Digital Haat.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <a href="index.html" class="nav-brand">🛒 Digital Haat</a>
+    <div class="nav-links">
+        <a href="index.html#home"><i class="fas fa-home"></i> Home</a>
+        <a href="index.html#products"><i class="fas fa-store"></i> Shops</a>
+        <a href="index.html#about"><i class="fas fa-info-circle"></i> About</a>
+    </div>
+    <div class="nav-right">
+        <button class="wishlist-btn" onclick="location.href='wishlist.html'">
+            <i class="fas fa-bookmark"></i> Saved <span class="wishlist-count">0</span>
+        </button>
+        <div id="nav-auth"></div>
+    </div>
+</nav>
+
+<!-- ================= HEADER ================= -->
+<header style="background:linear-gradient(135deg,#0A0A0F,#1a1a2e);padding:4rem 2rem 3rem;text-align:center;">
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem);color:#F5B400;margin-bottom:.75rem;">
+        👜 Sharma's Accessories
+    </h1>
+    <p style="color:#A0A0B0;font-size:1.1rem;">Trendy accessories at street prices — Wear natural, look natural</p>
+</header>
+
+<!-- ================= VENDOR DETAILS ================= -->
+<section>
+
+    <img src="images/Accessories.jfif" alt="Accessories Shop Banner" class="vendor-img"
+         onerror="this.src='https://placehold.co/1200x300/1a1a2e/gold?text=👜+Sharma+Accessories'">
+
+    <p class="vendor-desc">
+        Affordable accessories for daily use and gifting. Handcrafted with love, priced for everyone. 💎
+    </p>
+
+    <h2 style="font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:1.5rem;">
+        Available <span style="color:#F5B400;">Accessories</span>
+    </h2>
+
+    <div class="products-grid">
+
+        <!-- Bangles Set -->
+        <div class="product-card pin-container"
+             data-name="Bangles Set"
+             data-image="images/Accessories.jfif"
+             data-link="Accessories - Bangles Set">
+            <div class="product-img-wrap">
+                <img src="images/Accessories.jfif" alt="Bangles Set"
+                     onerror="this.src='https://placehold.co/300x200/1a1a2e/gold?text=💍+Bangles'">
+            </div>
+            <div class="product-info">
+                <h4>Bangles Set</h4>
+                <p class="product-desc">Handcrafted colourful bangles, perfect for festivals and daily wear.</p>
+                <div class="price-row">
+                    <span class="product-price">₹150</span>
+                    <span class="product-unit">/ set</span>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-secondary save-btn"><i class="fas fa-bookmark"></i> Save</button>
+                    <button class="btn btn-cart buy-btn"><i class="fas fa-shopping-cart"></i> Buy</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hair Clips -->
+        <div class="product-card pin-container"
+             data-name="Hair Clips"
+             data-image="images/Accessories.jfif"
+             data-link="Accessories - Hair Clips">
+            <div class="product-img-wrap">
+                <img src="images/Accessories.jfif" alt="Hair Clips"
+                     onerror="this.src='https://placehold.co/300x200/1a1a2e/gold?text=🎀+Hair+Clips'">
+            </div>
+            <div class="product-info">
+                <h4>Hair Clips</h4>
+                <p class="product-desc">Decorative hair clips in various designs and colours.</p>
+                <div class="price-row">
+                    <span class="product-price">₹50</span>
+                    <span class="product-unit">/ pack</span>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-secondary save-btn"><i class="fas fa-bookmark"></i> Save</button>
+                    <button class="btn btn-cart buy-btn"><i class="fas fa-shopping-cart"></i> Buy</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Earrings -->
+        <div class="product-card pin-container"
+             data-name="Earrings"
+             data-image="images/Accessories.jfif"
+             data-link="Accessories - Earrings">
+            <div class="product-img-wrap">
+                <img src="images/Accessories.jfif" alt="Earrings"
+                     onerror="this.src='https://placehold.co/300x200/1a1a2e/gold?text=💎+Earrings'">
+            </div>
+            <div class="product-info">
+                <h4>Earrings</h4>
+                <p class="product-desc">Trendy earrings for every occasion at unbeatable prices.</p>
+                <div class="price-row">
+                    <span class="product-price">₹80</span>
+                    <span class="product-unit">/ pair</span>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-secondary save-btn"><i class="fas fa-bookmark"></i> Save</button>
+                    <button class="btn btn-cart buy-btn"><i class="fas fa-shopping-cart"></i> Buy</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Necklace -->
+        <div class="product-card pin-container"
+             data-name="Necklace"
+             data-image="images/Accessories.jfif"
+             data-link="Accessories - Necklace">
+            <div class="product-img-wrap">
+                <img src="images/Accessories.jfif" alt="Necklace"
+                     onerror="this.src='https://placehold.co/300x200/1a1a2e/gold?text=📿+Necklace'">
+            </div>
+            <div class="product-info">
+                <h4>Necklace</h4>
+                <p class="product-desc">Beautiful necklaces crafted from natural beads and stones.</p>
+                <div class="price-row">
+                    <span class="product-price">₹200</span>
+                    <span class="product-unit">/ piece</span>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-secondary save-btn"><i class="fas fa-bookmark"></i> Save</button>
+                    <button class="btn btn-cart buy-btn"><i class="fas fa-shopping-cart"></i> Buy</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <a href="index.html" class="back-btn" style="margin-top:2rem;">
+        <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+
+</section>
+
+<!-- ORDER POPUP -->
+<div id="orderPopup" class="popup-overlay">
+    <div class="popup-box">
+        <h2>✅ Order Accepted</h2>
+        <p>Your order has been placed successfully.</p>
+        <button id="closePopup" class="btn btn-primary" style="margin-top:.5rem;">OK</button>
+    </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="app.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

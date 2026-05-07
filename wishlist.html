@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Wishlist | Digital Haat</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav>
+    <a href="index.html#home"><i class="fas fa-home"></i> Home</a>
+    <a href="index.html#products"><i class="fas fa-store"></i> Products</a>
+    <a href="index.html#about"><i class="fas fa-info-circle"></i> About</a>
+
+    <button class="wishlist-btn">
+        <i class="fas fa-bookmark"></i>
+        Saved <span class="wishlist-count">0</span>
+    </button>
+</nav>
+
+<!-- ================= PAGE HEADER ================= -->
+<header>
+    <h1>My Wishlist</h1>
+    <p>Saved products from local street vendors ❤️</p>
+</header>
+
+<!-- ================= WISHLIST CONTENT ================= -->
+<section class="wishlist-wrapper">
+
+    <p id="emptyMsg" class="empty-msg">No items saved yet</p>
+
+    <div id="wishlistContainer" class="wishlist-grid"></div>
+
+    <a href="index.html" class="back-btn">⬅ Back to Home</a>
+
+</section>
+
+<!-- ================= JS ================= -->
+<script src="script.js"></script>
+
+</body>
+</html>

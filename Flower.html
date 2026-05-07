@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramesh Flower Shop | Digital Haat</title>
+    <meta name="description" content="Fresh flowers for pooja, decoration and gifting from Ramesh Flower Shop on Digital Haat.">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <a href="index.html" class="nav-brand">🌸 Digital Haat</a>
+    <div class="nav-links">
+        <a href="index.html#home"><i class="fas fa-home"></i> Home</a>
+        <a href="index.html#products"><i class="fas fa-store"></i> Products</a>
+        <a href="index.html#about"><i class="fas fa-info-circle"></i> About</a>
+    </div>
+    <div class="nav-right">
+        <button class="wishlist-btn" onclick="location.href='wishlist.html'">
+            <i class="fas fa-bookmark"></i>
+            Saved <span class="wishlist-count">0</span>
+        </button>
+    </div>
+</nav>
+
+<!-- ================= HEADER ================= -->
+<header style="background:linear-gradient(135deg,#0A0A0F,#1a1a2e);padding:4rem 2rem 3rem;text-align:center;">
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem);color:#F5B400;margin-bottom:.75rem;">
+        🌸 Ramesh Flower Shop
+    </h1>
+    <p style="color:#A0A0B0;font-size:1.1rem;">Fresh flowers directly from street vendor &mdash; for pooja, decoration &amp; gifting</p>
+</header>
+
+<!-- ================= VENDOR DETAILS ================= -->
+<section>
+
+    <!-- Vendor Banner Image — using correct existing file -->
+    <img src="images/Flowershop.jfif" alt="Flower Shop Banner" class="vendor-img">
+
+    <p class="vendor-desc">
+        We provide fresh flowers daily for pooja, decoration and gifting.
+        Affordable prices with local freshness. 🌺
+    </p>
+
+    <h2 style="font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:1.5rem;">
+        Available <span style="color:#F5B400;">Products</span>
+    </h2>
+
+    <!-- ================= PRODUCTS ================= -->
+    <div class="products-grid">
+
+        <!-- PRODUCT 1 — Red Roses -->
+        <div class="product-card pin-container"
+             data-name="Red Roses"
+             data-image="images/red_roses.jfif"
+             data-link="Ramesh Flower Shop - Red Roses">
+
+            <div class="product-img-wrap">
+                <img src="images/red_roses.jfif" alt="Red Roses">
+            </div>
+            <div class="product-info">
+                <h4>Red Roses</h4>
+                <p class="product-desc">Fresh red roses, perfect for gifting and decoration.</p>
+                <div class="price-row">
+                    <span class="product-price">₹50</span>
+                    <span class="product-unit">/ bunch</span>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-secondary save-btn"><i class="fas fa-bookmark"></i> Save</button>
+                    <button class="btn btn-cart buy-btn"><i class="fas fa-shopping-cart"></i> Buy</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCT 2 — Marigold -->
+        <div class="product-card pin-container"
+             data-name="Marigold"
+             data-image="images/marigold.jfif"
+             data-link="Ramesh Flower Shop - Marigold">
+
+            <div class="product-img-wrap">
+                <img src="images/marigold.jfif" alt="Marigold">
+            </div>
+            <div class="product-info">
+                <h4>Marigold</h4>
+                <p class="product-desc">Bright marigolds for pooja and festive decoration.</p>
+                <div class="price-row">
+                    <span class="product-price">₹40</span>
+                    <span class="product-unit">/ bunch</span>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-secondary save-btn"><i class="fas fa-bookmark"></i> Save</button>
+                    <button class="btn btn-cart buy-btn"><i class="fas fa-shopping-cart"></i> Buy</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCT 3 — Jasmine -->
+        <div class="product-card pin-container"
+             data-name="Jasmine"
+             data-image="images/jasmine.jfif"
+             data-link="Ramesh Flower Shop - Jasmine">
+
+            <div class="product-img-wrap">
+                <img src="images/jasmine.jfif" alt="Jasmine">
+            </div>
+            <div class="product-info">
+                <h4>Jasmine</h4>
+                <p class="product-desc">Fragrant jasmine strings, fresh daily for hair and pooja.</p>
+                <div class="price-row">
+                    <span class="product-price">₹60</span>
+                    <span class="product-unit">/ bunch</span>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-secondary save-btn"><i class="fas fa-bookmark"></i> Save</button>
+                    <button class="btn btn-cart buy-btn"><i class="fas fa-shopping-cart"></i> Buy</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <a href="index.html" class="back-btn" style="margin-top:2rem;">
+        <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+
+</section>
+
+<!-- ================= ORDER POPUP ================= -->
+<div id="orderPopup" class="popup-overlay">
+    <div class="popup-box">
+        <h2>✅ Order Accepted</h2>
+        <p>Your order has been placed successfully.</p>
+        <button id="closePopup" class="btn btn-primary" style="margin-top:.5rem;">OK</button>
+    </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+<!-- ================= JS ================= -->
+<script src="app.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

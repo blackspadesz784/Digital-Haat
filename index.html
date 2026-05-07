@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Haat – Local Street, Global Reach</title>
+    <meta name="description" content="Digital Haat – A digital platform helping street vendors go online. Discover flowers, fruits, juices and accessories near you.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <a href="#home" class="nav-brand">🛒 Digital Haat</a>
+
+    <div class="nav-links">
+        <a href="#home"><i class="fas fa-home"></i> Home</a>
+        <a href="#products"><i class="fas fa-store"></i> Shops</a>
+        <a href="#about"><i class="fas fa-info-circle"></i> About</a>
+    </div>
+
+    <!-- Search -->
+    <div class="nav-search">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="searchBar" placeholder="Search products...">
+        <div id="searchList" class="search-list"></div>
+    </div>
+
+    <div class="nav-right">
+        <button class="wishlist-btn" onclick="location.href='wishlist.html'">
+            <i class="fas fa-bookmark"></i> Saved <span class="wishlist-count">0</span>
+        </button>
+        <button class="btn btn-secondary" onclick="location.href='cart.html'" style="position:relative;padding:.5rem 1rem;">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" style="display:none">0</span>
+        </button>
+        <!-- Login/User Area — filled by app.js updateNav() -->
+        <div id="nav-auth"></div>
+    </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section id="home" class="hero">
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-content">
+        <h1>Local Street,<br>Global Reach 🌟</h1>
+        <p>Digital Haat connects you with your favourite street vendors online. Fresh flowers, fruits, juices and accessories — all at your fingertips.</p>
+        <div class="hero-btns">
+            <a href="#products" class="btn btn-primary"><i class="fas fa-store"></i> Explore Shops</a>
+            <a href="auth.html" class="btn btn-secondary" id="hero-login-btn"><i class="fas fa-user"></i> Login / Register</a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SHOPS / PRODUCTS ================= -->
+<section id="products">
+    <div class="section-header">
+        <h2>Street Vendors on <span>Digital Haat</span></h2>
+        <p>Discover local shops going digital</p>
+    </div>
+
+    <div class="shops-grid">
+
+        <!-- Flower Shop -->
+        <div class="shop-card" onclick="location.href='Flower.html'">
+            <img src="images/Flowershop.jfif" alt="Ramesh Flower Shop" class="shop-card-img"
+                 onerror="this.src='https://placehold.co/400x200/1a1a2e/gold?text=🌸+Flower+Shop'">
+            <div class="shop-card-body">
+                <span class="shop-badge">🌸 Flowers</span>
+                <h3>Ramesh Flower Shop</h3>
+                <p>Give your favourite person, your favourite flower. Fresh daily.</p>
+                <a href="Flower.html" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:.5rem">
+                    <i class="fas fa-arrow-right"></i> Visit Shop
+                </a>
+            </div>
+        </div>
+
+        <!-- Fruit Corner -->
+        <div class="shop-card" onclick="location.href='fruit_corner.html'">
+            <img src="images/fruitshop.jfif" alt="Gupta's Fruit Corner" class="shop-card-img"
+                 onerror="this.src='https://placehold.co/400x200/1a1a2e/gold?text=🍎+Fruit+Corner'">
+            <div class="shop-card-body">
+                <span class="shop-badge">🍎 Fruits</span>
+                <h3>Gupta's Fruit Corner</h3>
+                <p>Make yourself healthy and wealthy. Fresh, seasonal fruits daily.</p>
+                <a href="fruit_corner.html" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:.5rem">
+                    <i class="fas fa-arrow-right"></i> Visit Shop
+                </a>
+            </div>
+        </div>
+
+        <!-- Juice Center -->
+        <div class="shop-card" onclick="location.href='shakes_and_juice_center.html'">
+            <img src="images/shakeandjuice.jfif" alt="Shakes & Juice Center" class="shop-card-img"
+                 onerror="this.src='https://placehold.co/400x200/1a1a2e/gold?text=🥤+Juice+Center'">
+            <div class="shop-card-body">
+                <span class="shop-badge">🥤 Beverages</span>
+                <h3>Shakes &amp; Juice Center</h3>
+                <p>Street fresh, naturally best. No preservatives, just pure taste.</p>
+                <a href="shakes_and_juice_center.html" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:.5rem">
+                    <i class="fas fa-arrow-right"></i> Visit Shop
+                </a>
+            </div>
+        </div>
+
+        <!-- Accessories -->
+        <div class="shop-card" onclick="location.href='Accessories.html'">
+            <img src="images/Accessories.jfif" alt="Sharma's Accessories" class="shop-card-img"
+                 onerror="this.src='https://placehold.co/400x200/1a1a2e/gold?text=👜+Accessories'">
+            <div class="shop-card-body">
+                <span class="shop-badge">👜 Accessories</span>
+                <h3>Sharma's Accessories</h3>
+                <p>Wear natural, look natural. Trendy accessories at street prices.</p>
+                <a href="Accessories.html" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:.5rem">
+                    <i class="fas fa-arrow-right"></i> Visit Shop
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+    <div class="section-header">
+        <h2>About <span>Digital Haat</span></h2>
+        <p>Empowering street vendors with technology</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem">
+        <div class="glass-card" style="text-align:center">
+            <div style="font-size:2.5rem;margin-bottom:1rem">🚀</div>
+            <h3 style="margin-bottom:.5rem;color:var(--gold)">Go Digital</h3>
+            <p style="color:var(--txt2);font-size:.9rem">We help street vendors create an online presence and reach more customers than ever before.</p>
+        </div>
+        <div class="glass-card" style="text-align:center">
+            <div style="font-size:2.5rem;margin-bottom:1rem">💰</div>
+            <h3 style="margin-bottom:.5rem;color:var(--gold)">Increase Income</h3>
+            <p style="color:var(--txt2);font-size:.9rem">Digital visibility means more customers, more orders and better income for local vendors.</p>
+        </div>
+        <div class="glass-card" style="text-align:center">
+            <div style="font-size:2.5rem;margin-bottom:1rem">🤝</div>
+            <h3 style="margin-bottom:.5rem;color:var(--gold)">Community First</h3>
+            <p style="color:var(--txt2);font-size:.9rem">Supporting local businesses strengthens our community and preserves traditional trades.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-box">
+            <h3>Digital Haat</h3>
+            <p>A Digital Platform Helping Street Vendors Go Online.</p>
+        </div>
+        <div class="footer-box">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Shops</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="auth.html">Login / Register</a></li>
+            </ul>
+        </div>
+        <div class="footer-box">
+            <h4>Legal</h4>
+            <ul>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms &amp; Conditions</a></li>
+                <li><a href="#">Refund Policy</a></li>
+            </ul>
+        </div>
+        <div class="footer-box">
+            <h4>Contact</h4>
+            <p>📍 Delhi, India</p>
+            <p>📞 +91 99xxxxxxxx</p>
+            <p>📧 digitalhaat@gmail.com</p>
+            <p>🕒 10:00 AM – 8:00 PM</p>
+            <p>🚚 Serving Delhi NCR</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© <span id="footerYear"></span> Digital Haat. All rights reserved.</p>
+    </div>
+</footer>
+
+<!-- Toast -->
+<div id="toast-container"></div>
+
+<script src="app.js"></script>
+<script>
+    // Hide login button if already logged in
+    document.addEventListener('DOMContentLoaded', () => {
+        const u = Store.getUser();
+        const heroBtn = document.getElementById('hero-login-btn');
+        if (u && heroBtn) heroBtn.style.display = 'none';
+
+        // Animated particles
+        const container = document.getElementById('particles');
+        for (let i = 0; i < 15; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const size = Math.random() * 8 + 4;
+            p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;
+                animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*10}s;
+                background:hsl(${Math.random()>0.5?45:220},80%,60%)`;
+            container.appendChild(p);
+        }
+
+        // Search init
+        initSearch('searchBar', 'searchList', Products.getAll());
+    });
+
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

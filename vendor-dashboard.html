@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Vendor Dashboard | Digital Haat</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+.img-prev{width:100%;max-height:160px;object-fit:cover;border-radius:10px;margin-top:.75rem;display:none}
+.product-thumb{width:44px;height:44px;border-radius:8px;object-fit:cover}
+.stock-low{color:var(--red);font-weight:600}
+</style>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">🛒 Digital Haat</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#products">Marketplace</a>
+  </div>
+  <div class="nav-right" id="nav-auth"></div>
+</nav>
+
+<div class="dashboard">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h3>Vendor Panel</h3>
+    <button class="sidebar-link active" id="sb-overview" onclick="showSection('overview')"><span class="icon">📊</span> Overview</button>
+    <button class="sidebar-link" id="sb-shops" onclick="showSection('shops')"><span class="icon">🏪</span> My Shops</button>
+    <button class="sidebar-link" id="sb-products" onclick="showSection('products')"><span class="icon">📦</span> Products</button>
+    <button class="sidebar-link" id="sb-addproduct" onclick="showSection('addproduct')"><span class="icon">➕</span> Add Product</button>
+    <hr style="border-color:var(--border);margin:1rem 0">
+    <button class="sidebar-link" onclick="Auth.logout();location.href='index.html'"><span class="icon">🚪</span> Logout</button>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- OVERVIEW -->
+    <div id="sec-overview">
+      <div class="page-header"><h1>Welcome, <span id="vendorName" style="color:var(--gold)"></span> 👋</h1></div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon">🏪</div><div class="stat-value" id="stat-shops">0</div><div class="stat-label">My Shops</div></div>
+        <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-value" id="stat-products">0</div><div class="stat-label">Products</div></div>
+        <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-value" id="stat-revenue">₹0</div><div class="stat-label">Est. Revenue</div></div>
+        <div class="stat-card"><div class="stat-icon">⚠️</div><div class="stat-value" id="stat-lowstock">0</div><div class="stat-label">Low Stock</div></div>
+      </div>
+      <div class="glass-card"><h2>Quick Tips</h2>
+        <ul style="color:var(--txt2);line-height:2.2;font-size:.9rem;padding-left:1.25rem">
+          <li>Go to <b style="color:var(--gold)">My Shops</b> to create or edit your store</li>
+          <li>Use <b style="color:var(--gold)">Add Product</b> to list items with images and prices</li>
+          <li>Keep stock updated to avoid overselling</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SHOPS -->
+    <div id="sec-shops" style="display:none">
+      <div class="page-header">
+        <h1>My Shops</h1>
+        <button class="btn btn-primary" onclick="openShopModal()">+ New Shop</button>
+      </div>
+      <div id="shopsList"></div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div id="sec-products" style="display:none">
+      <div class="page-header">
+        <h1>My Products</h1>
+        <button class="btn btn-primary" onclick="showSection('addproduct')">+ Add Product</button>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Image</th><th>Product</th><th>Shop</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+        <tbody id="productsTable"></tbody>
+      </table></div>
+    </div>
+
+    <!-- ADD PRODUCT -->
+    <div id="sec-addproduct" style="display:none">
+      <div class="page-header"><h1 id="addProdTitle">Add New Product</h1></div>
+      <div class="glass-card" style="max-width:600px">
+        <input type="hidden" id="editProdId">
+        <div class="form-group">
+          <label>Shop</label>
+          <select id="prodShop" class="form-control"></select>
+        </div>
+        <div class="form-group">
+          <label>Product Name</label>
+          <input type="text" id="prodName" class="form-control" placeholder="e.g. Red Roses">
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="prodDesc" class="form-control" placeholder="Describe your product..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Price (₹)</label>
+            <input type="number" id="prodPrice" class="form-control" placeholder="0" min="1">
+          </div>
+          <div class="form-group">
+            <label>Stock Quantity</label>
+            <input type="number" id="prodStock" class="form-control" placeholder="0" min="0">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Unit</label>
+          <select id="prodUnit" class="form-control">
+            <option>piece</option><option>bunch</option><option>kg</option><option>gram</option>
+            <option>dozen</option><option>glass</option><option>pack</option><option>set</option><option>litre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Product Image</label>
+          <div class="img-upload-area" onclick="document.getElementById('prodImageFile').click()">
+            <span style="font-size:2rem">📷</span>
+            <p style="color:var(--txt2);margin-top:.5rem;font-size:.9rem">Click to upload image (max 5MB)</p>
+          </div>
+          <input type="file" id="prodImageFile" accept="image/*" onchange="previewImage(this)">
+          <img id="prodImagePreview" class="img-prev" alt="Preview">
+          <input type="hidden" id="prodImageUrl">
+        </div>
+        <div style="display:flex;gap:.75rem;margin-top:.5rem">
+          <button class="btn btn-primary" onclick="saveProduct()">💾 Save Product</button>
+          <button class="btn btn-secondary" onclick="resetProductForm()">✕ Cancel</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- SHOP MODAL -->
+<div class="modal-overlay" id="shopModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeShopModal()">×</button>
+    <h3 id="shopModalTitle">Create New Shop</h3>
+    <input type="hidden" id="editShopId">
+    <div class="form-group">
+      <label>Shop Name</label>
+      <input type="text" id="shopName" class="form-control" placeholder="e.g. Ramu's Flower Shop">
+    </div>
+    <div class="form-group">
+      <label>Category</label>
+      <select id="shopCat" class="form-control">
+        <option>Flowers</option><option>Fruits</option><option>Vegetables</option>
+        <option>Beverages</option><option>Accessories</option><option>Food</option><option>General</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <textarea id="shopDesc" class="form-control" placeholder="What do you sell?"></textarea>
+    </div>
+    <div style="display:flex;gap:.75rem;margin-top:.5rem">
+      <button class="btn btn-primary" onclick="saveShop()">💾 Save Shop</button>
+      <button class="btn btn-secondary" onclick="closeShopModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT PRODUCT PRICE MODAL -->
+<div class="modal-overlay" id="priceModal">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('priceModal').classList.remove('open')">×</button>
+    <h3>Update Price</h3>
+    <input type="hidden" id="priceProdId">
+    <div class="form-group">
+      <label>New Price (₹)</label>
+      <input type="number" id="newPrice" class="form-control" min="1">
+    </div>
+    <div class="form-group">
+      <label>New Stock</label>
+      <input type="number" id="newStock" class="form-control" min="0">
+    </div>
+    <button class="btn btn-primary" onclick="updatePrice()">Update</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+const user = Auth.requireAuth('vendor');
+if (!user) throw '';
+
+document.getElementById('vendorName').textContent = user.name;
+let currentSection = 'overview';
+
+function showSection(sec) {
+  ['overview','shops','products','addproduct'].forEach(s => {
+    document.getElementById(`sec-${s}`).style.display = s===sec ? '' : 'none';
+    const sb = document.getElementById(`sb-${s}`);
+    if (sb) sb.classList.toggle('active', s===sec);
+  });
+  currentSection = sec;
+  if (sec==='overview')    loadOverview();
+  if (sec==='shops')       loadShops();
+  if (sec==='products')    loadProducts();
+  if (sec==='addproduct')  loadShopDropdown();
+}
+
+function loadOverview() {
+  const myShops = Shops.getByVendor(user.id);
+  const myProds = Store.getProducts().filter(p => myShops.some(s=>s.id===p.shop_id) && p.active);
+  document.getElementById('stat-shops').textContent    = myShops.length;
+  document.getElementById('stat-products').textContent = myProds.length;
+  document.getElementById('stat-revenue').textContent  = '₹' + myProds.reduce((s,p)=>s+p.price*p.stock,0).toLocaleString();
+  document.getElementById('stat-lowstock').textContent = myProds.filter(p=>p.stock<10).length;
+}
+
+function loadShops() {
+  const shops = Shops.getByVendor(user.id);
+  const el = document.getElementById('shopsList');
+  if (!shops.length) { el.innerHTML = `<div class="empty-state"><span class="icon">🏪</span><h3>No shops yet</h3><p>Create your first shop to start selling</p><button class="btn btn-primary" onclick="openShopModal()">+ Create Shop</button></div>`; return; }
+  el.innerHTML = shops.map(s=>`
+    <div class="glass-card" style="margin-bottom:1rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap">
+      <div style="flex:1;min-width:200px">
+        <span class="shop-badge">${s.category||'General'}</span>
+        <h3>${s.name}</h3>
+        <p style="color:var(--txt2);font-size:.88rem">${s.description||''}</p>
+        <p style="color:var(--txt2);font-size:.82rem;margin-top:.4rem">${Store.getProducts().filter(p=>p.shop_id===s.id&&p.active).length} products</p>
+      </div>
+      <div style="display:flex;gap:.5rem">
+        <button class="btn btn-secondary" onclick="editShop(${s.id})">✏️ Edit</button>
+        <button class="btn btn-danger" onclick="deleteShop(${s.id})">🗑️ Delete</button>
+      </div>
+    </div>`).join('');
+}
+
+function loadProducts() {
+  const myShops = Shops.getByVendor(user.id);
+  const myProds = Store.getProducts().filter(p=>myShops.some(s=>s.id===p.shop_id)&&p.active);
+  const tb = document.getElementById('productsTable');
+  if (!myProds.length) { tb.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:2rem;color:var(--txt2)">No products yet</td></tr>`; return; }
+  tb.innerHTML = myProds.map(p=>{
+    const shop = myShops.find(s=>s.id===p.shop_id);
+    return `<tr>
+      <td><img src="${p.image||''}" class="product-thumb" onerror="this.src='https://placehold.co/44/1a1a2e/gold?text=🛍️'"></td>
+      <td><b>${p.name}</b><br><span style="color:var(--txt2);font-size:.8rem">${p.description||''}</span></td>
+      <td>${shop?.name||''}</td>
+      <td style="color:var(--gold);font-weight:700">₹${p.price}/${p.unit}</td>
+      <td class="${p.stock<10?'stock-low':''}">${p.stock}</td>
+      <td>
+        <button class="btn btn-secondary" style="font-size:.8rem;padding:.4rem .8rem" onclick="editProduct(${p.id})">✏️</button>
+        <button class="btn btn-secondary" style="font-size:.8rem;padding:.4rem .8rem" onclick="openPriceModal(${p.id},${p.price},${p.stock})">💲</button>
+        <button class="btn btn-danger" style="font-size:.8rem;padding:.4rem .8rem" onclick="deleteProduct(${p.id})">🗑️</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function loadShopDropdown() {
+  const sel = document.getElementById('prodShop');
+  const shops = Shops.getByVendor(user.id);
+  sel.innerHTML = shops.length
+    ? shops.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')
+    : `<option value="">-- Create a shop first --</option>`;
+}
+
+function previewImage(input) {
+  const file = input.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const prev = document.getElementById('prodImagePreview');
+    prev.src = e.target.result; prev.style.display = 'block';
+    document.getElementById('prodImageUrl').value = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveProduct() {
+  const shopId = parseInt(document.getElementById('prodShop').value);
+  const name   = document.getElementById('prodName').value.trim();
+  const price  = parseFloat(document.getElementById('prodPrice').value);
+  const stock  = parseInt(document.getElementById('prodStock').value)||0;
+  const unit   = document.getElementById('prodUnit').value;
+  const desc   = document.getElementById('prodDesc').value.trim();
+  const image  = document.getElementById('prodImageUrl').value;
+  const editId = document.getElementById('editProdId').value;
+  if (!name || !price || !shopId) { Toast.error('Shop, name and price are required'); return; }
+  if (editId) {
+    Products.update(parseInt(editId), {name,price,stock,unit,description:desc,image,shop_id:shopId});
+    Toast.success('Product updated!');
+  } else {
+    Products.add({name,price,stock,unit,description:desc,image,shop_id:shopId});
+    Toast.success('Product added!');
+  }
+  resetProductForm();
+  showSection('products');
+}
+
+function editProduct(id) {
+  const p = Store.getProducts().find(x=>x.id===id); if (!p) return;
+  showSection('addproduct');
+  document.getElementById('addProdTitle').textContent = 'Edit Product';
+  document.getElementById('editProdId').value  = id;
+  document.getElementById('prodName').value    = p.name;
+  document.getElementById('prodDesc').value    = p.description||'';
+  document.getElementById('prodPrice').value   = p.price;
+  document.getElementById('prodStock').value   = p.stock;
+  document.getElementById('prodUnit').value    = p.unit||'piece';
+  document.getElementById('prodImageUrl').value= p.image||'';
+  if (p.image) { const prev=document.getElementById('prodImagePreview'); prev.src=p.image; prev.style.display='block'; }
+  loadShopDropdown();
+  document.getElementById('prodShop').value = p.shop_id;
+}
+
+function deleteProduct(id) {
+  if (!confirm('Delete this product?')) return;
+  Products.delete(id); Toast.success('Product deleted'); loadProducts();
+}
+
+function resetProductForm() {
+  ['prodName','prodDesc','prodPrice','prodStock','prodImageUrl'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('editProdId').value='';
+  document.getElementById('addProdTitle').textContent='Add New Product';
+  document.getElementById('prodImagePreview').style.display='none';
+}
+
+// SHOP MODAL
+function openShopModal(id) {
+  document.getElementById('editShopId').value='';
+  document.getElementById('shopName').value='';
+  document.getElementById('shopDesc').value='';
+  document.getElementById('shopModalTitle').textContent='Create New Shop';
+  if (id) {
+    const s=Store.getShops().find(x=>x.id===id);
+    document.getElementById('editShopId').value=id;
+    document.getElementById('shopName').value=s.name;
+    document.getElementById('shopDesc').value=s.description||'';
+    document.getElementById('shopCat').value=s.category||'General';
+    document.getElementById('shopModalTitle').textContent='Edit Shop';
+  }
+  document.getElementById('shopModal').classList.add('open');
+}
+function closeShopModal(){document.getElementById('shopModal').classList.remove('open');}
+function editShop(id){openShopModal(id);}
+function deleteShop(id){if(!confirm('Delete this shop and all its products?'))return;Shops.delete(id);loadShops();Toast.success('Shop deleted');}
+function saveShop(){
+  const name=document.getElementById('shopName').value.trim();
+  const desc=document.getElementById('shopDesc').value.trim();
+  const cat =document.getElementById('shopCat').value;
+  const eid =document.getElementById('editShopId').value;
+  if (!name){Toast.error('Shop name required');return;}
+  if (eid) { Shops.update(parseInt(eid),{name,description:desc,category:cat}); Toast.success('Shop updated!'); }
+  else { Shops.add({name,description:desc,category:cat},user.id); Toast.success('Shop created!'); }
+  closeShopModal(); loadShops();
+}
+
+// PRICE MODAL
+function openPriceModal(id,price,stock){
+  document.getElementById('priceProdId').value=id;
+  document.getElementById('newPrice').value=price;
+  document.getElementById('newStock').value=stock;
+  document.getElementById('priceModal').classList.add('open');
+}
+function updatePrice(){
+  const id=parseInt(document.getElementById('priceProdId').value);
+  const price=parseFloat(document.getElementById('newPrice').value);
+  const stock=parseInt(document.getElementById('newStock').value)||0;
+  if (!price){Toast.error('Enter a valid price');return;}
+  Products.update(id,{price,stock});
+  Toast.success('Price & stock updated!');
+  document.getElementById('priceModal').classList.remove('open');
+  loadProducts();
+}
+
+// INIT
+loadOverview();
+</script>
+</body>
+</html>

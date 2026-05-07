@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Login / Register | Digital Haat</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+.auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;
+  background:radial-gradient(ellipse at top left,rgba(245,180,0,.08),transparent 50%),radial-gradient(ellipse at bottom right,rgba(67,97,238,.08),transparent 50%),var(--bg)}
+.auth-card{width:100%;max-width:480px}
+.auth-brand{text-align:center;margin-bottom:2rem}
+.auth-brand h1{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--gold)}
+.auth-brand p{color:var(--txt2);font-size:.9rem;margin-top:.25rem}
+.vendor-fields{display:none}
+.vendor-fields.show{display:block}
+.role-toggle{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1.25rem}
+.role-btn{padding:.7rem;border-radius:10px;border:1.5px solid var(--border);background:none;color:var(--txt2);font-weight:600;font-size:.9rem;transition:var(--tr);cursor:pointer}
+.role-btn.active{border-color:var(--gold);color:var(--gold);background:rgba(245,180,0,.08)}
+.divider{text-align:center;color:var(--txt2);font-size:.85rem;margin:1rem 0;position:relative}
+.divider::before,.divider::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:var(--border)}
+.divider::before{left:0}.divider::after{right:0}
+.social-login{display:flex;gap:.75rem}
+.social-login button{flex:1;padding:.7rem;border-radius:10px;border:1px solid var(--border);background:var(--glass);color:var(--txt);font-size:.85rem;cursor:pointer;transition:var(--tr);display:flex;align-items:center;justify-content:center;gap:.5rem}
+.social-login button:hover{border-color:var(--gold);color:var(--gold)}
+.auth-footer{text-align:center;margin-top:1.25rem;color:var(--txt2);font-size:.9rem}
+.auth-footer a{color:var(--gold);font-weight:600}
+.auth-footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <h1>🛒 Digital Haat</h1>
+      <p>A Digital Platform for Street Vendors</p>
+    </div>
+
+    <div class="glass-card">
+      <!-- TABS -->
+      <div class="tabs" id="authTabs">
+        <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+        <button class="tab-btn" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="loginForm">
+        <div id="loginAlert"></div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="loginEmail" class="form-control" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPass" class="form-control" placeholder="••••••••">
+        </div>
+        <button class="btn btn-primary" style="width:100%;margin-top:.5rem" onclick="doLogin()">Login →</button>
+        <div class="divider">Demo Accounts</div>
+        <div style="background:rgba(245,180,0,.06);border:1px solid rgba(245,180,0,.2);border-radius:10px;padding:.85rem;font-size:.82rem;color:var(--txt2);line-height:1.8">
+          <b style="color:var(--gold)">Customer:</b> customer@dh.com / customer123<br>
+          <b style="color:var(--gold)">Vendor:</b> ramesh@dh.com / vendor123
+        </div>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="registerForm" style="display:none">
+        <div id="registerAlert"></div>
+        <div class="form-group">
+          <label>I want to register as</label>
+          <div class="role-toggle">
+            <button class="role-btn active" id="roleCustomer" onclick="setRole('customer')">🛍️ Customer</button>
+            <button class="role-btn" id="roleVendor" onclick="setRole('vendor')">🏪 Vendor / Seller</button>
+          </div>
+        </div>
+        <input type="hidden" id="regRole" value="customer">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="regName" class="form-control" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="regEmail" class="form-control" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="regPass" class="form-control" placeholder="Min 6 characters">
+        </div>
+
+        <!-- Vendor extras -->
+        <div class="vendor-fields" id="vendorFields">
+          <hr style="border-color:var(--border);margin:1.25rem 0">
+          <p style="color:var(--gold);font-weight:600;font-size:.9rem;margin-bottom:1rem">🏪 Shop Details</p>
+          <div class="form-group">
+            <label>Shop Name</label>
+            <input type="text" id="regShopName" class="form-control" placeholder="e.g. Ramu's Flower Shop">
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="regShopCat" class="form-control">
+              <option>Flowers</option><option>Fruits</option><option>Vegetables</option>
+              <option>Beverages</option><option>Accessories</option><option>Food</option><option>General</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Shop Description</label>
+            <textarea id="regShopDesc" class="form-control" placeholder="What do you sell?"></textarea>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;margin-top:.5rem" onclick="doRegister()">Create Account →</button>
+      </div>
+
+      <div class="auth-footer" id="authSwitch">
+        Don't have an account? <a href="#" onclick="switchTab('register')">Register</a>
+      </div>
+    </div>
+
+    <p style="text-align:center;margin-top:1.25rem"><a href="index.html" style="color:var(--txt2);font-size:.88rem">← Back to Digital Haat</a></p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+// redirect if already logged in
+const me = Store.getUser();
+if (me) location.href = me.role === 'vendor' ? 'vendor-dashboard.html' : 'index.html';
+
+let currentRole = 'customer';
+
+function switchTab(tab) {
+  document.getElementById('loginForm').style.display    = tab==='login' ? '' : 'none';
+  document.getElementById('registerForm').style.display = tab==='register' ? '' : 'none';
+  document.getElementById('authSwitch').innerHTML = tab==='login'
+    ? `Don't have an account? <a href="#" onclick="switchTab('register')">Register</a>`
+    : `Already have an account? <a href="#" onclick="switchTab('login')">Login</a>`;
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active', (i===0&&tab==='login')||(i===1&&tab==='register')));
+}
+
+function setRole(role) {
+  currentRole = role;
+  document.getElementById('regRole').value = role;
+  document.getElementById('roleCustomer').classList.toggle('active', role==='customer');
+  document.getElementById('roleVendor').classList.toggle('active', role==='vendor');
+  document.getElementById('vendorFields').classList.toggle('show', role==='vendor');
+}
+
+function showAlert(id, msg, type='error') {
+  const el = document.getElementById(id);
+  el.innerHTML = `<div class="alert alert-${type}">${msg}</div>`;
+  setTimeout(()=>el.innerHTML='', 4000);
+}
+
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass  = document.getElementById('loginPass').value;
+  if (!email || !pass) { showAlert('loginAlert','Please fill all fields'); return; }
+  try {
+    const u = Auth.login(email, pass);
+    Toast.success(`Welcome back, ${u.name}!`);
+    setTimeout(()=>{ location.href = u.role==='vendor' ? 'vendor-dashboard.html' : 'index.html'; }, 800);
+  } catch(e) { showAlert('loginAlert', e.message); }
+}
+
+function doRegister() {
+  const name  = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const pass  = document.getElementById('regPass').value;
+  const role  = currentRole;
+  if (!name||!email||!pass) { showAlert('registerAlert','Please fill all required fields'); return; }
+  if (pass.length < 6) { showAlert('registerAlert','Password must be at least 6 characters'); return; }
+  if (role==='vendor' && !document.getElementById('regShopName').value.trim()) {
+    showAlert('registerAlert','Please enter your shop name'); return;
+  }
+  try {
+    const u = Auth.register({
+      name, email, password: pass, role,
+      shopName: document.getElementById('regShopName')?.value.trim(),
+      shopDesc: document.getElementById('regShopDesc')?.value.trim(),
+      shopCategory: document.getElementById('regShopCat')?.value
+    });
+    Toast.success(`Account created! Welcome, ${u.name}`);
+    setTimeout(()=>{ location.href = role==='vendor' ? 'vendor-dashboard.html' : 'index.html'; }, 800);
+  } catch(e) { showAlert('registerAlert', e.message); }
+}
+
+// Enter key support
+document.addEventListener('keydown', e => {
+  if (e.key==='Enter') {
+    if (document.getElementById('loginForm').style.display !== 'none') doLogin();
+    else doRegister();
+  }
+});
+</script>
+</body>
+</html>

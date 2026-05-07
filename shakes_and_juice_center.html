@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shakes &amp; Juice Center | Digital Haat</title>
+    <meta name="description" content="Street fresh shakes and juices from Shakes & Juice Center on Digital Haat.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <a href="index.html" class="nav-brand">🛒 Digital Haat</a>
+    <div class="nav-links">
+        <a href="index.html#home"><i class="fas fa-home"></i> Home</a>
+        <a href="index.html#products"><i class="fas fa-store"></i> Shops</a>
+        <a href="index.html#about"><i class="fas fa-info-circle"></i> About</a>
+    </div>
+    <div class="nav-right">
+        <button class="wishlist-btn" onclick="location.href='wishlist.html'">
+            <i class="fas fa-bookmark"></i> Saved <span class="wishlist-count">0</span>
+        </button>
+        <div id="nav-auth"></div>
+    </div>
+</nav>
+
+<!-- ================= HEADER ================= -->
+<header style="background:linear-gradient(135deg,#0A0A0F,#1a1a2e);padding:4rem 2rem 3rem;text-align:center;">
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem);color:#F5B400;margin-bottom:.75rem;">
+        🥤 Shakes &amp; Juice Center
+    </h1>
+    <p style="color:#A0A0B0;font-size:1.1rem;">Street fresh juices &amp; shakes — No preservatives, just pure taste</p>
+</header>
+
+<!-- ================= VENDOR DETAILS ================= -->
+<section>
+
+    <img src="images/shakeandjuice.jfif" alt="Juice Center Banner" class="vendor-img"
+         onerror="this.src='https://placehold.co/1200x300/1a1a2e/gold?text=🥤+Shakes+%26+Juice'">
+
+    <p class="vendor-desc">
+        Fresh juices and shakes made instantly on order. No preservatives, no artificial colours. Just pure street goodness. 🍹
+    </p>
+
+    <h2 style="font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:1.5rem;">
+        Available <span style="color:#F5B400;">Drinks</span>
+    </h2>
+
+    <div class="products-grid">
+
+        <!-- Mango Shake -->
+        <div class="product-card pin-container"
+             data-name="Mango Shake"
+             data-image="images/mango.jfif"
+             data-link="Juice Center - Mango Shake">
+            <div class="product-img-wrap">
+                <img src="images/mango.jfif" alt="Mango Shake"
+                     onerror="this.src='https://placehold.co/300x200/1a1a2e/gold?text=🥭+Mango+Shake'">
+            </div>
+            <div class="product-info">
+                <h4>Mango Shake</h4>
+                <p class="product-desc">Thick, creamy mango shake made from fresh Alphonso mangoes.</p>
+                <div class="price-row">
+                    <span class="product-price">₹60</span>
+                    <span class="product-unit">/ glass</span>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-secondary save-btn"><i class="fas fa-bookmark"></i> Save</button>
+                    <button class="btn btn-cart buy-btn"><i class="fas fa-shopping-cart"></i> Buy</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Banana Shake -->
+        <div class="product-card pin-container"
+             data-name="Banana Shake"
+             data-image="images/bananas.jfif"
+             data-link="Juice Center - Banana Shake">
+            <div class="product-img-wrap">
+                <img src="images/bananas.jfif" alt="Banana Shake"
+                     onerror="this.src='https://placehold.co/300x200/1a1a2e/gold?text=🍌+Banana+Shake'">
+            </div>
+            <div class="product-info">
+                <h4>Banana Shake</h4>
+                <p class="product-desc">Energy-packed banana shake, great for morning or post-workout.</p>
+                <div class="price-row">
+                    <span class="product-price">₹50</span>
+                    <span class="product-unit">/ glass</span>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-secondary save-btn"><i class="fas fa-bookmark"></i> Save</button>
+                    <button class="btn btn-cart buy-btn"><i class="fas fa-shopping-cart"></i> Buy</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orange Juice -->
+        <div class="product-card pin-container"
+             data-name="Orange Juice"
+             data-image="images/oranges.jfif"
+             data-link="Juice Center - Orange Juice">
+            <div class="product-img-wrap">
+                <img src="images/oranges.jfif" alt="Orange Juice"
+                     onerror="this.src='https://placehold.co/300x200/1a1a2e/gold?text=🍊+Orange+Juice'">
+            </div>
+            <div class="product-info">
+                <h4>Fresh Orange Juice</h4>
+                <p class="product-desc">Freshly squeezed orange juice, rich in vitamin C.</p>
+                <div class="price-row">
+                    <span class="product-price">₹50</span>
+                    <span class="product-unit">/ glass</span>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-secondary save-btn"><i class="fas fa-bookmark"></i> Save</button>
+                    <button class="btn btn-cart buy-btn"><i class="fas fa-shopping-cart"></i> Buy</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mixed Fruit Juice -->
+        <div class="product-card pin-container"
+             data-name="Mixed Fruit Juice"
+             data-image="images/shakeandjuice.jfif"
+             data-link="Juice Center - Mixed Fruit Juice">
+            <div class="product-img-wrap">
+                <img src="images/shakeandjuice.jfif" alt="Mixed Fruit Juice"
+                     onerror="this.src='https://placehold.co/300x200/1a1a2e/gold?text=🍹+Mixed+Juice'">
+            </div>
+            <div class="product-info">
+                <h4>Mixed Fruit Juice</h4>
+                <p class="product-desc">A refreshing blend of seasonal fruits, freshly prepared.</p>
+                <div class="price-row">
+                    <span class="product-price">₹70</span>
+                    <span class="product-unit">/ glass</span>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-secondary save-btn"><i class="fas fa-bookmark"></i> Save</button>
+                    <button class="btn btn-cart buy-btn"><i class="fas fa-shopping-cart"></i> Buy</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <a href="index.html" class="back-btn" style="margin-top:2rem;">
+        <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+
+</section>
+
+<!-- ORDER POPUP -->
+<div id="orderPopup" class="popup-overlay">
+    <div class="popup-box">
+        <h2>✅ Order Accepted</h2>
+        <p>Your order has been placed successfully.</p>
+        <button id="closePopup" class="btn btn-primary" style="margin-top:.5rem;">OK</button>
+    </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="app.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

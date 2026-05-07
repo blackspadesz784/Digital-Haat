@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gupta's Fruit Corner | Digital Haat</title>
+    <meta name="description" content="Fresh seasonal fruits from Gupta's Fruit Corner on Digital Haat.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <a href="index.html" class="nav-brand">🛒 Digital Haat</a>
+    <div class="nav-links">
+        <a href="index.html#home"><i class="fas fa-home"></i> Home</a>
+        <a href="index.html#products"><i class="fas fa-store"></i> Shops</a>
+        <a href="index.html#about"><i class="fas fa-info-circle"></i> About</a>
+    </div>
+    <div class="nav-right">
+        <button class="wishlist-btn" onclick="location.href='wishlist.html'">
+            <i class="fas fa-bookmark"></i> Saved <span class="wishlist-count">0</span>
+        </button>
+        <div id="nav-auth"></div>
+    </div>
+</nav>
+
+<!-- ================= HEADER ================= -->
+<header style="background:linear-gradient(135deg,#0A0A0F,#1a1a2e);padding:4rem 2rem 3rem;text-align:center;">
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem);color:#F5B400;margin-bottom:.75rem;">
+        🍎 Gupta's Fruit Corner
+    </h1>
+    <p style="color:#A0A0B0;font-size:1.1rem;">Fresh &amp; seasonal fruits directly from mandi</p>
+</header>
+
+<!-- ================= VENDOR DETAILS ================= -->
+<section>
+
+    <img src="images/fruitshop.jfif" alt="Fruit Shop Banner" class="vendor-img"
+         onerror="this.src='https://placehold.co/1200x300/1a1a2e/gold?text=🍎+Gupta+Fruit+Corner'">
+
+    <p class="vendor-desc">
+        Fresh, seasonal and hygienic fruits at affordable prices. Sourced directly from the mandi every morning. 🍊
+    </p>
+
+    <h2 style="font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:1.5rem;">
+        Available <span style="color:#F5B400;">Fruits</span>
+    </h2>
+
+    <div class="products-grid">
+
+        <!-- Apple -->
+        <div class="product-card pin-container"
+             data-name="Apple"
+             data-image="images/apple.jfif"
+             data-link="Gupta Fruit Corner - Apple">
+            <div class="product-img-wrap">
+                <img src="images/apple.jfif" alt="Apple"
+                     onerror="this.src='https://placehold.co/300x200/1a1a2e/gold?text=🍎+Apple'">
+            </div>
+            <div class="product-info">
+                <h4>Fresh Apples</h4>
+                <p class="product-desc">Crisp, red apples sourced fresh from Kashmir hills.</p>
+                <div class="price-row">
+                    <span class="product-price">₹120</span>
+                    <span class="product-unit">/ kg</span>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-secondary save-btn"><i class="fas fa-bookmark"></i> Save</button>
+                    <button class="btn btn-cart buy-btn"><i class="fas fa-shopping-cart"></i> Buy</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Banana -->
+        <div class="product-card pin-container"
+             data-name="Banana"
+             data-image="images/bananas.jfif"
+             data-link="Gupta Fruit Corner - Banana">
+            <div class="product-img-wrap">
+                <img src="images/bananas.jfif" alt="Banana"
+                     onerror="this.src='https://placehold.co/300x200/1a1a2e/gold?text=🍌+Banana'">
+            </div>
+            <div class="product-info">
+                <h4>Ripe Bananas</h4>
+                <p class="product-desc">Sweet, ripe bananas perfect for daily nutrition.</p>
+                <div class="price-row">
+                    <span class="product-price">₹40</span>
+                    <span class="product-unit">/ dozen</span>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-secondary save-btn"><i class="fas fa-bookmark"></i> Save</button>
+                    <button class="btn btn-cart buy-btn"><i class="fas fa-shopping-cart"></i> Buy</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mango -->
+        <div class="product-card pin-container"
+             data-name="Mango"
+             data-image="images/mango.jfif"
+             data-link="Gupta Fruit Corner - Mango">
+            <div class="product-img-wrap">
+                <img src="images/mango.jfif" alt="Mango"
+                     onerror="this.src='https://placehold.co/300x200/1a1a2e/gold?text=🥭+Mango'">
+            </div>
+            <div class="product-info">
+                <h4>Sweet Mangoes</h4>
+                <p class="product-desc">Seasonal Alphonso mangoes, sweet and juicy.</p>
+                <div class="price-row">
+                    <span class="product-price">₹80</span>
+                    <span class="product-unit">/ kg</span>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-secondary save-btn"><i class="fas fa-bookmark"></i> Save</button>
+                    <button class="btn btn-cart buy-btn"><i class="fas fa-shopping-cart"></i> Buy</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orange -->
+        <div class="product-card pin-container"
+             data-name="Orange"
+             data-image="images/oranges.jfif"
+             data-link="Gupta Fruit Corner - Orange">
+            <div class="product-img-wrap">
+                <img src="images/oranges.jfif" alt="Orange"
+                     onerror="this.src='https://placehold.co/300x200/1a1a2e/gold?text=🍊+Orange'">
+            </div>
+            <div class="product-info">
+                <h4>Juicy Oranges</h4>
+                <p class="product-desc">Fresh oranges full of vitamin C and natural sweetness.</p>
+                <div class="price-row">
+                    <span class="product-price">₹60</span>
+                    <span class="product-unit">/ kg</span>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-secondary save-btn"><i class="fas fa-bookmark"></i> Save</button>
+                    <button class="btn btn-cart buy-btn"><i class="fas fa-shopping-cart"></i> Buy</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <a href="index.html" class="back-btn" style="margin-top:2rem;">
+        <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+
+</section>
+
+<!-- ORDER POPUP -->
+<div id="orderPopup" class="popup-overlay">
+    <div class="popup-box">
+        <h2>✅ Order Accepted</h2>
+        <p>Your order has been placed successfully.</p>
+        <button id="closePopup" class="btn btn-primary" style="margin-top:.5rem;">OK</button>
+    </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="app.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

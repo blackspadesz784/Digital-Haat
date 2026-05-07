@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>My Dashboard | Digital Haat</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">🛒 Digital Haat</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#products">Shops</a>
+  </div>
+  <div class="nav-right">
+    <a href="cart.html" class="btn btn-secondary" style="font-size:.85rem;padding:.45rem 1rem">
+      🛒 Cart <span class="cart-count" style="display:none">0</span>
+    </a>
+    <div id="nav-auth"></div>
+  </div>
+</nav>
+
+<div class="dashboard">
+  <aside class="sidebar">
+    <h3>Customer</h3>
+    <button class="sidebar-link active" id="sb-browse"  onclick="showSection('browse')"><span class="icon">🏪</span> Browse Shops</button>
+    <button class="sidebar-link" id="sb-wishlist" onclick="showSection('wishlist')"><span class="icon">❤️</span> Wishlist <span id="wl-badge" style="margin-left:auto;background:var(--red);color:#fff;border-radius:10px;font-size:.72rem;padding:0 6px">0</span></button>
+    <button class="sidebar-link" id="sb-orders"   onclick="showSection('orders')"><span class="icon">📋</span> My Orders</button>
+    <hr style="border-color:var(--border);margin:1rem 0">
+    <button class="sidebar-link" onclick="Auth.logout();location.href='index.html'"><span class="icon">🚪</span> Logout</button>
+  </aside>
+
+  <main class="main-content">
+
+    <!-- BROWSE -->
+    <div id="sec-browse">
+      <div class="page-header">
+        <h1>Browse Products</h1>
+        <div class="nav-search" style="max-width:280px">
+          <span class="search-icon"><i class="fas fa-search"></i></span>
+          <input type="text" id="searchBar" placeholder="Search products...">
+          <div class="search-list" id="searchList"></div>
+        </div>
+      </div>
+      <!-- Category filter -->
+      <div id="catFilter" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem"></div>
+      <div id="browseGrid" class="products-grid"></div>
+    </div>
+
+    <!-- WISHLIST -->
+    <div id="sec-wishlist" style="display:none">
+      <div class="page-header"><h1>My Wishlist ❤️</h1></div>
+      <div id="wishlistGrid" class="wishlist-grid"></div>
+    </div>
+
+    <!-- ORDERS -->
+    <div id="sec-orders" style="display:none">
+      <div class="page-header"><h1>My Orders 📋</h1></div>
+      <div id="ordersContainer"></div>
+    </div>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+<script>
+const user = Auth.requireAuth('customer');
+if (!user) throw '';
+
+let activeFilter = 'All';
+
+function showSection(sec) {
+  ['browse','wishlist','orders'].forEach(s => {
+    document.getElementById(`sec-${s}`).style.display = s===sec ? '' : 'none';
+    const sb = document.getElementById(`sb-${s}`);
+    if (sb) sb.classList.toggle('active', s===sec);
+  });
+  if (sec==='browse')   loadBrowse();
+  if (sec==='wishlist') loadWishlist();
+  if (sec==='orders')   loadOrders();
+}
+
+function loadBrowse() {
+  const prods = Products.getAll();
+  // categories
+  const cats = ['All', ...new Set(Store.getShops().map(s=>s.category||'General').filter(Boolean))];
+  const cf = document.getElementById('catFilter');
+  cf.innerHTML = cats.map(c=>`
+    <button onclick="filterCat('${c}')" id="cat-${c.replace(/\s/g,'_')}"
+      class="btn ${c===activeFilter?'btn-primary':'btn-secondary'}" style="font-size:.82rem;padding:.4rem .9rem">${c}</button>
+  `).join('');
+  renderProducts(activeFilter==='All' ? prods : prods.filter(p=>{
+    const shop=Store.getShops().find(s=>s.id===p.shop_id);
+    return shop?.category===activeFilter;
+  }));
+}
+
+function filterCat(cat) {
+  activeFilter = cat;
+  loadBrowse();
+}
+
+function renderProducts(prods) {
+  const grid = document.getElementById('browseGrid');
+  if (!prods.length) { grid.innerHTML=`<div class="empty-state"><span class="icon">📦</span><h3>No products found</h3></div>`; return; }
+  grid.innerHTML = prods.map(p=>buildProductCard(p,{showShop:true})).join('');
+}
+
+function loadWishlist() {
+  const wl = Store.getWishlist();
+  const grid = document.getElementById('wishlistGrid');
+  document.getElementById('wl-badge').textContent = wl.length;
+  if (!wl.length) { grid.innerHTML=`<div class="empty-state"><span class="icon">💔</span><h3>No saved items</h3><p>Browse products and click 🤍 to save them here</p></div>`; return; }
+  grid.innerHTML = wl.map(p=>`
+    <div class="wishlist-card">
+      <img src="${p.image||''}" alt="${p.name}" onerror="this.src='https://placehold.co/300x180/1a1a2e/gold?text=🛍️'">
+      <div class="wishlist-card-body">
+        <h4>${p.name}</h4>
+        <p>₹${p.price} / ${p.unit}</p>
+        <div class="wishlist-card-actions">
+          <button class="btn btn-cart" onclick="Cart.add(${JSON.stringify(p).replace(/"/g,'&quot;')},1)" style="flex:1;font-size:.82rem">🛒 Add to Cart</button>
+          <button class="btn btn-danger" style="font-size:.82rem;padding:.5rem .75rem" onclick="Wishlist.remove(${p.id});loadWishlist()">🗑️</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function loadOrders() {
+  const orders = Orders.getByUser(user.id);
+  const con = document.getElementById('ordersContainer');
+  if (!orders.length) { con.innerHTML=`<div class="empty-state"><span class="icon">📭</span><h3>No orders yet</h3><p>Browse products and place your first order!</p><a href="index.html" class="btn btn-primary">Shop Now</a></div>`; return; }
+  con.innerHTML = orders.map(o=>`
+    <div class="glass-card" style="margin-bottom:1rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+        <div>
+          <span style="color:var(--txt2);font-size:.82rem">Order #${o.id}</span>
+          <h4 style="margin-top:.25rem">₹${o.total} • ${o.payment?.toUpperCase()||'COD'}</h4>
+          <p style="color:var(--txt2);font-size:.82rem;margin-top:.25rem">${new Date(o.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</p>
+        </div>
+        <span class="badge badge-${o.status}">${o.status}</span>
+      </div>
+      <hr style="border-color:var(--border);margin:.75rem 0">
+      <div style="font-size:.88rem;color:var(--txt2)">
+        ${(o.items||[]).map(i=>`<span>• ${i.qty}× ${i.name} (₹${i.price})</span><br>`).join('')}
+        <div style="margin-top:.5rem"><b>Deliver to:</b> ${o.name}, ${o.address}</div>
+      </div>
+    </div>`).join('');
+}
+
+// Search
+initSearch('searchBar','searchList', Products.getAll());
+
+// Init
+loadBrowse();
+Wishlist.updateBadge();
+Cart.updateBadge();
+document.getElementById('wl-badge').textContent = Store.getWishlist().length;
+</script>
+</body>
+</html>

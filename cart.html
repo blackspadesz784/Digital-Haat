@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Cart & Checkout | Digital Haat</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">🛒 Digital Haat</a>
+  <div class="nav-links"><a href="index.html">← Continue Shopping</a></div>
+  <div class="nav-right" id="nav-auth"></div>
+</nav>
+
+<section style="max-width:1100px;margin:0 auto;padding:3rem 1.5rem">
+  <h1 style="font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:2rem">Shopping Cart 🛒</h1>
+
+  <!-- EMPTY STATE -->
+  <div id="emptyCart" class="empty-state" style="display:none">
+    <span class="icon">🛒</span>
+    <h3>Your cart is empty</h3>
+    <p>Browse our vendors and add some items!</p>
+    <a href="index.html" class="btn btn-primary">Shop Now</a>
+  </div>
+
+  <div id="cartContent" style="display:grid;grid-template-columns:1fr 360px;gap:2rem;align-items:start">
+    <!-- ITEMS -->
+    <div>
+      <div id="cartItems"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:1rem">
+        <a href="index.html" class="back-btn">← Continue Shopping</a>
+        <button class="btn btn-danger" onclick="clearCart()">🗑️ Clear Cart</button>
+      </div>
+    </div>
+
+    <!-- SUMMARY + CHECKOUT -->
+    <div>
+      <div class="cart-total-box" style="margin-top:0">
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:1rem">Order Summary</h3>
+        <div class="cart-total-row"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+        <div class="cart-total-row"><span>Delivery</span><span style="color:var(--green)">FREE</span></div>
+        <div class="cart-total-row grand"><span>Total</span><span id="grandTotal">₹0</span></div>
+        <button class="btn btn-primary" style="width:100%;margin-top:1rem" onclick="openCheckout()">Proceed to Checkout →</button>
+      </div>
+
+      <div class="glass-card" style="margin-top:1rem;font-size:.85rem;color:var(--txt2);line-height:2">
+        ✅ Free delivery on all orders<br>
+        🔒 Safe & secure checkout<br>
+        📦 Same day dispatch
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal" style="max-width:540px">
+    <button class="modal-close" onclick="document.getElementById('checkoutModal').classList.remove('open')">×</button>
+    <h3>Checkout 📦</h3>
+    <div id="checkoutAlert"></div>
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="chkName" class="form-control" placeholder="Your name">
+    </div>
+    <div class="form-group">
+      <label>Delivery Address</label>
+      <textarea id="chkAddr" class="form-control" placeholder="House no, Street, City, PIN"></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="chkPhone" class="form-control" placeholder="+91 XXXXXXXXXX">
+      </div>
+      <div class="form-group">
+        <label>Payment Method</label>
+        <select id="chkPayment" class="form-control">
+          <option value="cod">Cash on Delivery</option>
+          <option value="card">Credit / Debit Card</option>
+          <option value="upi">UPI</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Card details (hidden unless card selected) -->
+    <div id="cardDetails" style="display:none">
+      <div class="form-group">
+        <label>Card Number</label>
+        <input type="text" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19">
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Expiry</label><input type="text" class="form-control" placeholder="MM/YY" maxlength="5"></div>
+        <div class="form-group"><label>CVV</label><input type="password" class="form-control" placeholder="•••" maxlength="3"></div>
+      </div>
+    </div>
+
+    <div class="cart-total-row grand" style="border-top:1px solid var(--border);padding-top:.75rem;margin-top:.5rem">
+      <span>Total Payable</span><span id="checkoutTotal" style="color:var(--gold)">₹0</span>
+    </div>
+    <button class="btn btn-primary" style="width:100%;margin-top:1rem" onclick="placeOrder()">✅ Place Order</button>
+  </div>
+</div>
+
+<!-- ORDER SUCCESS -->
+<div class="popup-overlay" id="orderSuccess">
+  <div class="popup-box">
+    <div style="font-size:3.5rem;margin-bottom:.75rem">🎉</div>
+    <h2>Order Placed!</h2>
+    <p>Your order has been confirmed.<br>Expected delivery: 1–3 business days.</p>
+    <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="location.href='index.html'">Continue Shopping</button>
+      <button class="btn btn-secondary" onclick="location.href='customer-dashboard.html'">View Orders</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+function renderCart() {
+  const cart = Store.getCart();
+  const empty = document.getElementById('emptyCart');
+  const content = document.getElementById('cartContent');
+  if (!cart.length) { empty.style.display=''; content.style.display='none'; return; }
+  empty.style.display='none'; content.style.display='';
+  document.getElementById('cartItems').innerHTML = cart.map(item=>`
+    <div class="cart-item" id="ci-${item.id}">
+      <img src="${item.image||''}" onerror="this.src='https://placehold.co/64/1a1a2e/gold?text=🛍️'" alt="${item.name}">
+      <div class="cart-item-info">
+        <h4>${item.name}</h4>
+        <p style="color:var(--txt2);font-size:.82rem">₹${item.price} / ${item.unit||'piece'}</p>
+        <div class="qty-control" style="margin-top:.4rem">
+          <button class="qty-btn" onclick="updateItemQty(${item.id},-1)">−</button>
+          <span class="qty-display" id="cqty-${item.id}">${item.qty}</span>
+          <button class="qty-btn" onclick="updateItemQty(${item.id},1)">+</button>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div class="cart-item-price" id="cprice-${item.id}">₹${item.price*item.qty}</div>
+        <button onclick="removeItem(${item.id})" style="background:none;border:none;color:var(--red);font-size:.82rem;margin-top:.5rem;cursor:pointer">Remove</button>
+      </div>
+    </div>`).join('');
+  updateTotals();
+}
+
+function updateItemQty(id, delta) {
+  const cart = Store.getCart();
+  const item = cart.find(x=>x.id===id);
+  if (!item) return;
+  const newQty = Math.max(1, item.qty + delta);
+  Cart.updateQty(id, newQty);
+  document.getElementById(`cqty-${id}`).textContent = newQty;
+  document.getElementById(`cprice-${id}`).textContent = `₹${item.price * newQty}`;
+  updateTotals();
+}
+
+function removeItem(id) {
+  Cart.remove(id);
+  renderCart();
+  Toast.info('Item removed from cart');
+}
+
+function clearCart() {
+  if (!confirm('Clear entire cart?')) return;
+  Cart.clear(); renderCart(); Toast.info('Cart cleared');
+}
+
+function updateTotals() {
+  const total = Cart.total();
+  document.getElementById('subtotal').textContent   = `₹${total}`;
+  document.getElementById('grandTotal').textContent = `₹${total}`;
+}
+
+function openCheckout() {
+  if (!Store.getCart().length) { Toast.error('Cart is empty'); return; }
+  const u = Store.getUser();
+  if (u) { document.getElementById('chkName').value = u.name || ''; }
+  document.getElementById('checkoutTotal').textContent = `₹${Cart.total()}`;
+  document.getElementById('checkoutModal').classList.add('open');
+}
+
+document.getElementById('chkPayment').addEventListener('change', function() {
+  document.getElementById('cardDetails').style.display = this.value==='card' ? '' : 'none';
+});
+
+function placeOrder() {
+  const name    = document.getElementById('chkName').value.trim();
+  const address = document.getElementById('chkAddr').value.trim();
+  const phone   = document.getElementById('chkPhone').value.trim();
+  const payment = document.getElementById('chkPayment').value;
+  const alertEl = document.getElementById('checkoutAlert');
+  if (!name||!address||!phone) {
+    alertEl.innerHTML=`<div class="alert alert-error">Please fill all delivery details</div>`;
+    return;
+  }
+  const u = Store.getUser();
+  const cart = Store.getCart();
+  Orders.place({
+    customer_id: u?.id||0,
+    total: Cart.total(),
+    name, address, phone, payment,
+    items: cart.map(i=>({id:i.id,name:i.name,qty:i.qty,price:i.price}))
+  });
+  document.getElementById('checkoutModal').classList.remove('open');
+  document.getElementById('orderSuccess').style.display='flex';
+}
+
+renderCart();
+</script>
+</body>
+</html>
